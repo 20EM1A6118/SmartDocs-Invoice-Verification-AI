@@ -1,0 +1,6 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+invoices.db
+.DS_Store

@@ -1,0 +1,22 @@
+
+PQR SOLUTIONS PRIVATE LIMITED
+
+INVOICE
+
+Invoice Number: INV-2026-003
+Invoice Date: 07-12-2026
+Due Date: 22-12-2026
+
+Vendor: PQR Solutions
+Customer: SmartDocs Council
+
+Item              Quantity     Price
+Laptop            2            45000
+Keyboard          2            1500
+Mouse             2            500
+
+Subtotal: 94000
+GST: 16920
+Grand Total: 110920
+
+Payment Terms: Net 15 Days
