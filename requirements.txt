@@ -1,6 +1,8 @@
+
 streamlit
+PyMuPDF
+Pillow
 pandas
-pymupdf
-pillow
+python-dotenv
+google-genai
 pytesseract
-opencv-python

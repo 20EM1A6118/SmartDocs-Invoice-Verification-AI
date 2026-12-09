@@ -1,56 +1,151 @@
+# SmartDocs Invoice Verification
 
-# SmartDocs Invoice Verification AI
+An AI-powered invoice extraction and verification application built using Python, Streamlit, Google Gemini, Tesseract OCR, and SQLite.
 
 ## Project Overview
-SmartDocs is a Python-based invoice verification application that extracts invoice information from PDF and image files and checks for common errors.
+
+SmartDocs helps extract important information from invoices and identify possible errors before payment processing.
+
+Users can upload PDF or image invoices. The application extracts invoice information, validates financial calculations, checks for duplicate invoices, and requires human review before saving a verified invoice.
 
 ## Features
-- Upload PDF and image invoices.
-- Extract text using PyMuPDF and Tesseract OCR.
-- Extract vendor details, invoice numbers, dates, totals, and line items.
-- Edit extracted information before verification.
-- Validate subtotal, tax, and grand total.
-- Detect duplicate invoices using SQLite.
-- Identify missing information and calculation errors.
-- Display verification results for human review.
 
-## Technologies Used
+- Upload PDF and image invoices.
+- Extract text from digital PDFs and scanned invoices.
+- Use Tesseract OCR for scanned documents.
+- Use Google Gemini AI to extract structured invoice information.
+- Use regex as a fallback extraction method.
+- Extract vendor name, invoice number, invoice date, due date, subtotal, tax, grand total, and line items.
+- Validate subtotal, tax, grand total, and line-item calculations.
+- Detect duplicate invoices using SQLite.
+- Allow users to review and correct extracted information.
+- Require human approval before saving an invoice.
+
+## Technology Stack
+
 - Python
 - Streamlit
-- PyMuPDF
+- Google Gemini API
 - Tesseract OCR
+- PyMuPDF
 - Pillow
+- Pytesseract
 - SQLite
-- Regular Expressions
+- Pandas
 
-## How to Run
+## Project Structure
 
-1. Clone or download this repository.
-2. Create and activate a virtual environment.
-3. Install dependencies:
+```text
+SmartDocs_Invoice_AI/
+│
+├── app.py
+├── invoice_extractor.py
+├── invoice_parser.py
+├── invoice_validator.py
+├── database.py
+├── test_database.py
+├── test_validator.py
+├── test_all_invoices.py
+├── verification_log.md
+├── requirements.txt
+├── README.md
+├── .env
+├── .gitignore
+│
+├── test_invoice.txt
+├── test_invoice_2.txt
+├── test_invoice_3.txt
+├── test_invoice_4.txt
+└── test_scanned_invoice.png
+```
 
-   `pip install -r requirements.txt`
+## Installation
 
-4. Install Tesseract OCR separately and configure its path in `invoice_extractor.py`.
+### 1. Clone the repository
 
-5. Run the application:
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd SmartDocs_Invoice_AI
+```
 
-   `python -m streamlit run app.py`
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the environment
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Configure Gemini API
+
+Create a `.env` file in the project directory:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Never upload your API key to GitHub.
+
+### 6. Install Tesseract OCR
+
+Install Tesseract OCR and configure its executable path in `invoice_extractor.py`.
+
+### 7. Run the application
+
+```bash
+streamlit run app.py
+```
+
+## Invoice Verification Workflow
+
+1. Upload an invoice.
+2. Extract text using PDF extraction or OCR.
+3. Extract structured invoice information using Gemini AI.
+4. Use regex fallback if AI extraction fails.
+5. Validate invoice fields and financial calculations.
+6. Check for duplicate invoices.
+7. Allow the user to review and correct extracted details.
+8. Require human approval before saving.
+
+## Validation Checks
+
+- Required invoice information.
+- Positive grand total.
+- Subtotal plus tax equals grand total.
+- Line-item quantity multiplied by price matches subtotal.
+- Missing or invalid information is flagged for human review.
 
 ## Testing
-Tested with five sample invoices, including:
-- Valid invoices
-- Duplicate invoice
-- Incorrect grand total
-- Missing vendor and invoice number
 
-See `verification_log.md` for test results.
+The project was tested with:
+- Three valid text invoices.
+- One invoice with an incorrect grand total.
+- One scanned invoice image.
+- One additional empty-input test.
+- Database creation and duplicate-detection tests.
 
-## Limitations
-- OCR and text extraction may not be accurate for every invoice layout.
-- Complex invoice formats may require manual corrections.
-- Duplicate detection depends on vendor name and invoice number.
-- Human approval is always required before payment.
+See `verification_log.md` for the test results.
 
-## Important
-This application assists with invoice verification. It does not authorize or automatically process payments.
+## Important Note
+
+This application assists with invoice extraction and verification. It does not automatically authorize payments. Human review and approval remain necessary.
+
+## Future Improvements
+
+- Support more invoice layouts and languages.
+- Improve OCR accuracy for low-quality scans.
+- Add stronger validation rules.
+- Improve audit logs and reporting.
+- Deploy the application for online access.

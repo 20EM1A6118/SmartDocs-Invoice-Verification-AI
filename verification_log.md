@@ -1,35 +1,59 @@
 # SmartDocs Invoice Verification – Test Log
 
-## Test 1 – Duplicate Invoice
-- File: test_invoice.pdf
-- Expected: Detect duplicate invoice.
-- Result: Duplicate invoice detected.
-- Status: PASS
+## Testing Environment
+- Application: SmartDocs Invoice Verification
+- Language: Python
+- Interface: Streamlit
+- AI extraction: Google Gemini
+- OCR: Tesseract
+- Database: SQLite
 
-## Test 2 – Valid Invoice
-- File: test_invoice_2.pdf
-- Expected: All checks should pass.
-- Result: Checks passed; invoice recorded in database.
-- Status: PASS
+## Test Results
 
-## Test 3 – Valid Invoice
-- File: test_invoice_3.pdf
-- Expected: All checks should pass.
-- Result: Checks passed.
-- Status: PASS
+| Test | Input | Expected Result | Actual Result |
+|---|---|---|---|
+| 1 | test_invoice.txt | Extract invoice and validate amounts | Passed |
+| 2 | test_invoice_2.txt | Extract invoice and validate amounts | Passed |
+| 3 | test_invoice_3.txt | Extract invoice and validate amounts | Passed |
+| 4 | test_invoice_4.txt | Detect incorrect grand total | Correctly flagged total mismatch |
+| 5 | test_scanned_invoice.png | OCR, extract and validate scanned invoice | Passed |
 
-## Test 4 – Incorrect Grand Total
-- File: test_invoice_4.pdf
-- Expected: Detect total mismatch.
-- Result: Mismatch detected. After manual correction, checks passed.
-- Status: PASS
+## Detailed Verification
 
-## Test 5 – Missing Information
-- File: test_invoice_5.pdf
-- Expected: Detect missing vendor and invoice number.
-- Result: Both missing fields were identified. Line items were extracted.
-- Status: PASS
+### Test 1–3: Valid invoices
+- Gemini AI extracted invoice information.
+- Subtotal: 94,000
+- Tax: 16,920
+- Grand Total: 110,920
+- Validation: Checks Passed - Human Approval Required.
 
-## Important Note
-The application assists with invoice verification.
-Human approval is always required before payment.
+### Test 4: Incorrect total
+- Invoice: INV-2026-004
+- Expected total: 110,920
+- Extracted total: 120,000
+- Validation correctly reported a total mismatch.
+- Status: Needs Human Review.
+
+### Test 5: Scanned invoice
+- File: test_scanned_invoice.png
+- Vendor: ABC Technologies
+- Invoice Number: OCR-1001
+- OCR extracted three line items.
+- Subtotal: 94,000
+- GST: 16,920
+- Grand Total: 110,920
+- Extraction: Gemini AI
+- Validation: Checks Passed - Human Approval Required.
+
+## Additional Test: Empty Input
+- File: test_invoice_5.txt
+- File size: 0 bytes
+- Application returned missing-field warnings.
+- Status: Needs Human Review.
+
+## Database Test
+- Database creation test completed successfully.
+- Duplicate invoice detection test completed successfully.
+
+## Human Approval
+The system does not automatically approve or pay invoices. Human review and approval are required before an invoice is treated as ready for processing.

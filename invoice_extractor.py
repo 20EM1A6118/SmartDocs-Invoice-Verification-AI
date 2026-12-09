@@ -1,13 +1,20 @@
 
+import os
 import fitz
 from PIL import Image
 import pytesseract
 import io
 
 # Connect Python to the Tesseract OCR application
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+TESSERACT_PATH = r"C:\Program Files\Tesseract-OCR"
+
+pytesseract.pytesseract.tesseract_cmd = os.path.join(
+    TESSERACT_PATH,
+    "tesseract.exe"
 )
+
+# Add Tesseract folder to Windows PATH
+os.environ["PATH"] += os.pathsep + TESSERACT_PATH
 
 
 def extract_text_from_pdf(uploaded_file):
@@ -22,20 +29,29 @@ def extract_text_from_pdf(uploaded_file):
 
     extracted_text = ""
 
-    for page in document:
-        page_text = page.get_text()
+    try:
+        for page in document:
+            page_text = page.get_text()
 
-        # If the PDF has no selectable text, use OCR
-        if not page_text.strip():
-            pix = page.get_pixmap(matrix=fitz.Matrix(2, 2))
-            image = Image.open(
-                io.BytesIO(pix.tobytes("png"))
-            )
-            page_text = pytesseract.image_to_string(image)
+            # If the PDF has no selectable text, use OCR
+            if not page_text.strip():
+                pix = page.get_pixmap(
+                    matrix=fitz.Matrix(2, 2)
+                )
 
-        extracted_text += page_text + "\n"
+                image = Image.open(
+                    io.BytesIO(pix.tobytes("png"))
+                )
 
-    document.close()
+                page_text = pytesseract.image_to_string(image)
+
+            extracted_text += page_text + "\n"
+
+    finally:
+        document.close()
+
+    if not extracted_text.strip():
+        raise ValueError("No text could be extracted from the PDF.")
 
     return extracted_text
 
@@ -50,6 +66,9 @@ def extract_text_from_image(uploaded_file):
     )
 
     extracted_text = pytesseract.image_to_string(image)
+
+    if not extracted_text.strip():
+        raise ValueError("No text could be extracted from the image.")
 
     return extracted_text
 
